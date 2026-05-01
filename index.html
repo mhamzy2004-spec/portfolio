@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Hamza | Data Analyst Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">MH<span>.</span></div>
+    <ul class="nav-links">
+        <li><a href="#about">Profile</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<header id="about" class="hero">
+    <div class="container">
+        <!-- Animation for Name -->
+        <h1 class="animated-name">
+            <span class="first-name">Muhammad</span> 
+            <span class="last-name">Hamza</span>
+        </h1>
+
+        <p id="typing-text" class="tagline"></p>
+
+        <p class="intro">
+            Software Engineering student at COMSATS University Abbottabad with hands-on experience in SQL, Python, and Power BI. Passionate about transforming raw data into dashboards, automation systems, and actionable business insights.
+        </p>
+
+        <div class="hero-btns">
+            <a href="#projects" class="btn primary">View Projects</a>
+            <a href="https://linkedin.com/in/mhamzy-ai" target="_blank" class="btn secondary">LinkedIn Profile</a>
+            <!-- Resume Download Link -->
+            <a href="Hamza Resume.pdf" download="Muhammad_Hamza_Resume.pdf" class="btn secondary">Download Resume</a>
+        </div>
+    </div>
+</header>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="container">
+    <h2 class="section-title">Professional Experience</h2>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="date">Feb 2026 — Apr 2026</span>
+                <h3>AI/ML Engineering Intern</h3>
+                <h4 class="company">Code Celix</h4>
+                <ul>
+                    <li>Automated Python data pipelines for ML preprocessing.</li>
+                    <li>Optimized speech recognition and anomaly detection models.</li>
+                    <li>Delivered reports for business decisions.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="date">2024</span>
+                <h3>Mobile App Developer Intern</h3>
+                <h4 class="company">HayatDev</h4>
+                <ul>
+                    <li>Built mobile apps using Flutter.</li>
+                    <li>Integrated frontend with Node.js backend.</li>
+                    <li>Created responsive UI/UX for Android & iOS.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="container">
+    <h2 class="section-title">Core Skills</h2>
+    <div class="skills-grid">
+        <div class="skill-card">SQL</div>
+        <div class="skill-card">Python</div>
+        <div class="skill-card">Power BI</div>
+        <div class="skill-card">Excel</div>
+        <div class="skill-card">Pandas</div>
+        <div class="skill-card">NumPy</div>
+        <div class="skill-card">Machine Learning</div>
+        <div class="skill-card">MySQL</div>
+        <div class="skill-card">Flutter</div>
+        <div class="skill-card">Node.js</div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="container">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="project-grid">
+        <div class="project-card" onclick="openModal('sales')">
+            <span class="tech-tag">Power BI</span>
+            <h3>Sales Performance Dashboard</h3>
+            <p>Analyzed $9.60M sales and $3.83M profit.</p>
+        </div>
+        <div class="project-card" onclick="openModal('retail')">
+            <span class="tech-tag">Excel</span>
+            <h3>Retail Analytics Dashboard</h3>
+            <p>Processed 8,500+ records.</p>
+        </div>
+        <div class="project-card" onclick="openModal('sql')">
+            <span class="tech-tag">SQL</span>
+            <h3>Revenue Trend Analysis</h3>
+            <p>Optimized SQL queries.</p>
+        </div>
+        <div class="project-card" onclick="openModal('titanic')">
+            <span class="tech-tag">Python</span>
+            <h3>Titanic Survival Analysis</h3>
+            <p>EDA and prediction factors.</p>
+        </div>
+        <div class="project-card" onclick="openModal('stock')">
+            <span class="tech-tag">Deep Learning</span>
+            <h3>Stock Price Predictor</h3>
+            <p>LSTM forecasting model.</p>
+        </div>
+        <div class="project-card" onclick="openModal('cms')">
+            <span class="tech-tag">Full Stack</span>
+            <h3>College Management System</h3>
+            <p>Flutter + Node.js + MySQL.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+    <div class="container">
+        <div class="footer-bottom">
+            <p>© 2025 Muhammad Hamza | Data Analyst Portfolio</p>
+            
+            <!-- target attribute ko remove kar diya gaya hai taaki naya tab na khule -->
+            <a href="mailto:mhamzy2004@gmail.com" class="btn primary">
+                Connect with me
+            </a>
+        </div>
+    </div>
+</footer>
+
+<!-- MODAL -->
+<div id="projectModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
