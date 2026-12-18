@@ -95,27 +95,106 @@ const items = [
     "Stock Price Predictor",
     "Streamlit · LSTM",
     "An interactive time-series experiment with historical stock prices.",
-    "I visualized stock price predictions in Streamlit using an LSTM model and linear regression.",
+    "The Streamlit app plots AAPL closing prices and feeds the latest 60 observations into an LSTM model to generate seven predictions. This is a model demonstration, not investment advice.",
   ],
 ];
+items.push([
+  "Web",
+  "Velour Bot",
+  "Python · Flask",
+  "A local chat tester for a retail Instagram bot.",
+  "The test interface sends questions to a Flask route and displays rule-based responses about pricing, sizes and delivery. This demonstration runs locally without messaging Instagram users.",
+]);
+const galleries = {
+  RetailMind: [
+    "RetailMind",
+    ["retail0", "Sales overview and demand forecast"],
+    [
+      "retail1",
+      "Forecast lab · Comparing next-day predictions with actual sales",
+    ],
+    ["retail2", "Inventory · Product-level reorder estimates"],
+    ["retail3", "Customers · Segments by purchase behavior"],
+    ["retail4", "Market basket · Products frequently bought together"],
+  ],
+  "Adaptive Quiz Generator": [
+    "AdaptiveQuiz",
+    ["quiz0", "Student sign-in"],
+    ["quiz1", "Quiz introduction · Sample DBMS session"],
+    ["quiz2", "Timed quiz · Sample questions from the project dataset"],
+  ],
+  "Stock Price Predictor": [
+    "Stock-Price-Prediction-AI",
+    ["stock0", "AAPL · Historical closing prices"],
+    ["stock1", "Seven-day LSTM output · Experimental forecast"],
+  ],
+  "Velour Bot": [
+    "velour-instagram-bot",
+    ["velour", "Local test interface · Sample pricing and sizing conversation"],
+  ],
+};
+items.sort((a, b) => Number(!!galleries[b[1]]) - Number(!!galleries[a[1]]));
 const detail = $("#detail");
+let changeFrame;
 function show(item) {
-  $("#title").textContent = item ? item[1] : "RetailMind";
+  const name = item ? item[1] : "RetailMind";
+  $("#title").textContent = name;
   $("#kind").textContent = item ? item[0] : "Data & AI · Case study";
-  if (item)
-    detail.innerHTML =
-      "<p>" +
-      item[3] +
-      "</p><p>" +
-      item[4] +
-      '</p><div class="tags">' +
-      item[2] +
-      "</div>";
-  else
-    detail.innerHTML = `<p>Can a neural network beat last week’s sales as a forecast? I cleaned 386,984 transaction lines from the UCI Online Retail dataset, retaining 376,271 for analysis.</p><img src="preview.png" alt="RetailMind dashboard with demand forecast"><h3>Testing five models</h3><p>On a 30-day holdout, the neural network reduced next-day RMSE by 1.6% against a same-weekday baseline. Random forest had the lowest mean absolute error. These scores measure one-day forecasts.</p><h3>From sales to stock</h3><p>The inventory tool estimates demand from 28 days of sales, accounts for delivery and buffer days, then subtracts available stock.</p><img src="inventory-preview.png" alt="RetailMind reorder planning page"><a href="https://github.com/mhamzy2004-spec/RetailMind">See results on GitHub <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>`;
+  changeFrame = null;
+  detail.replaceChildren();
+  const gallery = galleries[name];
+  if (gallery) {
+    const [repo, ...shots] = gallery;
+    const box = document.createElement("div");
+    box.className = "gallery";
+    box.innerHTML =
+      '<a class="zoom" target="_blank" rel="noopener"><img></a><div class="shotnav"><button aria-label="Previous screenshot">←</button><span aria-live="polite"></span><button aria-label="Next screenshot">→</button></div><div class="strip"></div><div class="source"><a class="full" target="_blank" rel="noopener">Full size</a><a href="https://github.com/mhamzy2004-spec/' +
+      repo +
+      '">GitHub</a></div>';
+    let i = 0;
+    const zoom = box.querySelector(".zoom"),
+      strip = box.querySelector(".strip");
+    shots.forEach(([src, alt], j) => {
+      const b = document.createElement("button");
+      b.setAttribute("aria-label", alt);
+      b.innerHTML = '<img alt="" src="' + src + '.png">';
+      b.onclick = () => select(j);
+      strip.append(b);
+    });
+    function select(index) {
+      i = (index + shots.length) % shots.length;
+      const [src, alt] = shots[i];
+      zoom.href = box.querySelector(".full").href = src + ".png";
+      zoom.firstChild.src = zoom.href;
+      zoom.firstChild.alt = alt;
+      box.querySelector(".shotnav span").textContent =
+        (shots.length > 1 ? i + 1 + " / " + shots.length + " · " : "") + alt;
+      Array.from(strip.children).forEach((b, j) =>
+        b.setAttribute("aria-pressed", i === j),
+      );
+    }
+    changeFrame = (delta) => select(i + delta);
+    const [prev, next] = box.querySelectorAll(".shotnav button");
+    prev.onclick = () => changeFrame(-1);
+    next.onclick = () => changeFrame(1);
+    if (shots.length === 1) strip.hidden = prev.hidden = next.hidden = true;
+    select(0);
+    detail.append(box);
+  }
+  const copy = document.createElement("div");
+  copy.innerHTML = item
+    ? "<p>" + item[4] + '</p><div class="tags">' + item[2] + "</div>"
+    : "<h3>Testing five models</h3><p>I cleaned 386,984 transaction lines from UCI Online Retail, retaining 376,271. On a 30-day holdout, the neural network reduced next-day RMSE by 1.6% against the same weekday a week earlier. Random forest had the lowest mean absolute error.</p><h3>From sales to stock</h3><p>The inventory tool uses 28 days of sales, delivery time and buffer days to estimate demand, then subtracts available stock.</p>";
+  detail.append(copy);
   dialog.showModal();
   dialog.scrollTop = 0;
 }
+dialog.addEventListener("keydown", (e) => {
+  if (changeFrame && ["ArrowRight", "ArrowLeft"].includes(e.key)) {
+    e.preventDefault();
+    changeFrame(e.key === "ArrowRight" ? 1 : -1);
+  }
+});
 $("#case").onclick = $(".screen").onclick = () => show(null);
 dialog.onclick = (e) => {
   if (e.target === dialog) {
@@ -132,7 +211,12 @@ dialog.onclick = (e) => {
 let expanded = false,
   filter = "All";
 function render() {
-  const list = items.filter((x) => filter === "All" || x[0] === filter);
+  const list = items.filter(
+    (x) =>
+      filter === "All" ||
+      x[0] === filter ||
+      (filter === "Data & AI" && x[1] === "Adaptive Quiz Generator"),
+  );
   $("#feature").hidden = !["All", "Data & AI"].includes(filter);
   $("#grid").replaceChildren();
   for (const item of list.slice(
@@ -150,6 +234,19 @@ function render() {
       '</span><span class="tags">' +
       item[2] +
       "</span>";
+    if (galleries[item[1]]) {
+      const [, first, ...rest] = galleries[item[1]];
+      const cover = document.createElement("span");
+      cover.className = "cover";
+      cover.innerHTML =
+        '<img loading="lazy" alt="" src="' +
+        first[0] +
+        '.png"><span>' +
+        (rest.length + 1) +
+        (rest.length ? " screens" : " screen") +
+        "</span>";
+      btn.prepend(cover);
+    }
     btn.onclick = () => show(item);
     $("#grid").append(btn);
   }
