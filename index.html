@@ -1,162 +1,247 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muhammad Hamza | Data Analyst Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-
-<!-- NAVBAR -->
-<nav>
-    <div class="logo">MH<span>.</span></div>
-    <ul class="nav-links">
-        <li><a href="#about">Profile</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
-</nav>
-
-<!-- HERO SECTION -->
-<header id="about" class="hero">
-    <div class="container hero-flex">
-        <!-- Profile Image Container -->
-        <div class="profile-image-container">
-            <img src="my picture.jpeg" alt="Muhammad Hamza" class="profile-pic">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Muhammad Hamza — Data Science, AI/ML & Flutter</title>
+    <meta
+      name="description"
+      content="Explore Muhammad Hamza’s machine learning, retail analytics and Flutter projects, internship experience and engineering portfolio."
+    />
+    <meta name="theme-color" content="#070c16" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070c16'/%3E%3Cpath d='M10 47V17L29 38L48 17V47' stroke='%236bcaff' stroke-width='6' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css?v=mh26" />
+    <script defer src="script.js?v=mh26"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#projects">Skip to projects</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="#top" aria-label="Muhammad Hamza home"
+          >MH<span>.</span></a
+        >
+        <nav id="nav">
+          <a href="#projects">Projects</a><a href="#about">About</a
+          ><a href="#experience">Experience</a><a href="#skills">Skills</a>
+        </nav>
+        <a class="talk" href="#contact"
+          >Get in touch
+          <b
+            ><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 16 16 4M5 4h11v11" /></svg></b></a
+        ><button
+          id="menu"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          ☰
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero wrap">
+        <div class="intro">
+          <div class="status"><i></i> Open to remote opportunities</div>
+          <h1>
+            <span>Muhammad</span> <span>Hamza<span class="dot">.</span></span>
+          </h1>
+          <div class="roles">
+            Data Science <em>/</em> AI &amp; ML <em>/</em> Flutter
+          </div>
+          <p>
+            I build forecasting tools and mobile apps, from planning a shop’s
+            next order to setting a reminder with your voice.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#projects">Explore projects <b>↓</b></a
+            ><a class="secondary" href="Hamza%20Resume.pdf" download
+              >Résumé
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg
+            ></a>
+          </div>
+          <div class="social">
+            <a href="https://github.com/mhamzy2004-spec"
+              >GitHub
+              <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4 16 16 4M5 4h11v11" /></svg></a
+            ><a href="https://www.linkedin.com/in/mhamzyy/"
+              >LinkedIn
+              <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4 16 16 4M5 4h11v11" /></svg></a
+            ><a href="mailto:mhamzy2004@gmail.com"
+              >Email
+              <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4 16 16 4M5 4h11v11" /></svg
+            ></a>
+          </div>
         </div>
-
-        <div class="hero-text">
-            <h1 class="animated-name">
-                <span class="first-name">Muhammad</span> 
-                <span class="last-name">Hamza</span>
-            </h1>
-
-            <p id="typing-text" class="tagline"></p>
-
-            <p class="intro">
-                Software Engineering student at COMSATS University Abbottabad with hands-on experience in SQL, Python, and Power BI. Passionate about transforming raw data into dashboards, automation systems, and actionable business insights.
+        <figure>
+          <canvas
+            width="620"
+            height="620"
+            aria-label="A rotating trefoil knot made of blue particles. Drag to rotate."
+          ></canvas>
+          <figcaption>
+            <span>01 &nbsp; / &nbsp; Trefoil knot</span
+            ><button id="motion">Pause</button>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="projects" class="wrap block">
+        <div class="label">01 &nbsp; / &nbsp; Portfolio</div>
+        <div class="heading">
+          <h2>Selected work<span>.</span></h2>
+          <div class="filters" aria-label="Project filters">
+            <button aria-pressed="true">All</button
+            ><button aria-pressed="false">Data &amp; AI</button
+            ><button aria-pressed="false">Mobile</button
+            ><button aria-pressed="false">Web</button>
+          </div>
+        </div>
+        <article id="feature">
+          <div>
+            <small>Featured project</small>
+            <h3>RetailMind</h3>
+            <p>
+              How much stock should a store reorder? I built an R dashboard to
+              clean sales data, compare five forecasting models and estimate
+              replenishment needs.
             </p>
-
-            <div class="hero-btns">
-                <a href="#projects" class="btn primary">View Projects</a>
-                <a href="https://linkedin.com/in/mhamzy-ai" target="_blank" class="btn secondary">LinkedIn Profile</a>
-                <a href="Hamza Resume.pdf" download="Muhammad_Hamza_Resume.pdf" class="btn secondary">Download Resume</a>
-            </div>
+            <div class="tags">R · Random Forest · Neural networks</div>
+            <button class="primary" id="case">
+              View case study
+              <b
+                ><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M4 16 16 4M5 4h11v11" /></svg
+              ></b>
+            </button>
+          </div>
+          <button class="screen" aria-label="Open RetailMind dashboard preview">
+            <img
+              src="preview.png"
+              alt="RetailMind sales forecast and store performance dashboard"
+              loading="lazy"
+            />
+          </button>
+        </article>
+        <div id="grid"></div>
+        <button class="secondary" id="more">Show all projects ↓</button>
+        <noscript
+          ><a href="https://github.com/mhamzy2004-spec/RetailMind"
+            >RetailMind project on GitHub</a
+          ></noscript
+        >
+      </section>
+      <section class="wrap block about" id="about">
+        <img src="my%20picture.jpeg" loading="lazy" alt="Muhammad Hamza" />
+        <div>
+          <div class="label">02 &nbsp; / &nbsp; About</div>
+          <h2>Behind the code<span>.</span></h2>
+          <p>
+            I’m a Software Engineering student at COMSATS University Islamabad,
+            Abbottabad Campus, graduating in 2027. I work across data science
+            and Flutter development.
+          </p>
+          <p>
+            I like testing ideas against real constraints. For RetailMind that
+            meant comparing a neural network with last week’s sales. For my
+            voice reminder app it meant testing alarms on a physical Android
+            phone.
+          </p>
+          <strong
+            >3rd place · Mobile development competition, COMSATS
+            Abbottabad</strong
+          >
         </div>
-    </div>
-</header>
-
-<!-- EXPERIENCE -->
-<section id="experience" class="container">
-    <h2 class="section-title">Professional Experience</h2>
-    <div class="timeline">
-        <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-                <span class="date">Feb 2026 — Apr 2026</span>
-                <h3>AI/ML Engineering Intern</h3>
-                <h4 class="company">Code Celix</h4>
-                <ul>
-                    <li>Automated Python data pipelines for ML preprocessing.</li>
-                    <li>Optimized speech recognition and anomaly detection models.</li>
-                    <li>Delivered reports for business decisions.</li>
-                </ul>
-            </div>
+      </section>
+      <section class="wrap block" id="experience">
+        <div class="label">03 &nbsp; / &nbsp; Experience</div>
+        <h2>Internships<span>.</span></h2>
+        <div class="row">
+          <small>Feb – May 2026</small>
+          <div>
+            <h3>AI/ML Engineering Intern</h3>
+            <strong>Code Celix · Remote</strong>
+            <p>
+              Prepared data in Python for machine learning pipelines and
+              explored speech recognition and anomaly detection.
+            </p>
+          </div>
         </div>
-        <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-                <span class="date">2024</span>
-                <h3>Mobile App Developer Intern</h3>
-                <h4 class="company">HayatDev</h4>
-                <ul>
-                    <li>Built mobile apps using Flutter.</li>
-                    <li>Integrated frontend with Node.js backend.</li>
-                    <li>Created responsive UI/UX for Android & iOS.</li>
-                </ul>
-            </div>
+        <div class="row">
+          <small>Jan – Apr 2026</small>
+          <div>
+            <h3>Mobile Application Development Intern</h3>
+            <strong>HayatDev · Hybrid</strong>
+            <p>
+              Built responsive Flutter interfaces, helped debug mobile workflows
+              and explored how Flutter communicates with Node.js services.
+            </p>
+          </div>
         </div>
-    </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills" class="container">
-    <h2 class="section-title">Core Skills</h2>
-    <div class="skills-grid">
-        <div class="skill-card">SQL</div>
-        <div class="skill-card">Python</div>
-        <div class="skill-card">Power BI</div>
-        <div class="skill-card">Excel</div>
-        <div class="skill-card">Pandas</div>
-        <div class="skill-card">NumPy</div>
-        <div class="skill-card">Machine Learning</div>
-        <div class="skill-card">MySQL</div>
-        <div class="skill-card">Flutter</div>
-        <div class="skill-card">Node.js</div>
-    </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects" class="container">
-    <h2 class="section-title">Featured Projects</h2>
-    <div class="project-grid">
-        <div class="project-card" onclick="openModal('sales')">
-            <span class="tech-tag">Power BI</span>
-            <h3>Sales Performance Dashboard</h3>
-            <p>Analyzed $9.60M sales and $3.83M profit.</p>
+      </section>
+      <section class="wrap block" id="skills">
+        <div class="label">04 &nbsp; / &nbsp; Skills</div>
+        <h2>My toolkit<span>.</span></h2>
+        <div class="row">
+          <strong>Data &amp; AI</strong>
+          <div>
+            Python · R · SQL · pandas · NumPy · scikit-learn · TensorFlow ·
+            Power BI · Excel
+          </div>
         </div>
-        <div class="project-card" onclick="openModal('retail')">
-            <span class="tech-tag">Excel</span>
-            <h3>Retail Analytics Dashboard</h3>
-            <p>Processed 8,500+ records.</p>
+        <div class="row">
+          <strong>Mobile</strong>
+          <div>
+            Flutter · Dart · Firebase Authentication · Firestore · Hive ·
+            Android notifications
+          </div>
         </div>
-        <div class="project-card" onclick="openModal('sql')">
-            <span class="tech-tag">SQL</span>
-            <h3>Revenue Trend Analysis</h3>
-            <p>Optimized SQL queries.</p>
+        <div class="row">
+          <strong>Backend &amp; tools</strong>
+          <div>
+            Flask · FastAPI · Node.js · Express · REST APIs · MySQL · PostgreSQL
+            · Git
+          </div>
         </div>
-        <div class="project-card" onclick="openModal('titanic')">
-            <span class="tech-tag">Python</span>
-            <h3>Titanic Survival Analysis</h3>
-            <p>EDA and prediction factors.</p>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="label">05 &nbsp; / &nbsp; Contact</div>
+        <h2>Let’s work together<span>.</span></h2>
+        <p>
+          Based in Abbottabad, Pakistan. Open to remote internships and junior
+          roles.
+        </p>
+        <a class="mail" href="mailto:mhamzy2004@gmail.com"
+          >mhamzy2004@gmail.com
+          <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M4 16 16 4M5 4h11v11" /></svg
+        ></a>
+        <div class="bottom">
+          <a href="https://www.linkedin.com/in/mhamzyy/"
+            >LinkedIn
+            <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 16 16 4M5 4h11v11" /></svg></a
+          ><a href="https://github.com/mhamzy2004-spec"
+            >GitHub
+            <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 16 16 4M5 4h11v11" /></svg></a
+          ><a href="#top">Back to top ↑</a>
         </div>
-        <div class="project-card" onclick="openModal('stock')">
-            <span class="tech-tag">Deep Learning</span>
-            <h3>Stock Price Predictor</h3>
-            <p>LSTM forecasting model.</p>
-        </div>
-        <div class="project-card" onclick="openModal('cms')">
-            <span class="tech-tag">Full Stack</span>
-            <h3>College Management System</h3>
-            <p>Flutter + Node.js + MySQL.</p>
-        </div>
-    </div>
-</section>
-
-<!-- FOOTER -->
-<footer id="contact">
-    <div class="container">
-        <div class="footer-bottom">
-            <p>© 2026 Muhammad Hamza | Data Analyst Portfolio</p>
-            <a href="mailto:mhamzy2004@gmail.com" class="btn primary">
-                Connect with me
-            </a>
-        </div>
-    </div>
-</footer>
-
-<!-- MODAL -->
-<div id="projectModal" class="modal">
-    <div class="modal-content">
-        <span class="close-btn" onclick="closeModal()">&times;</span>
-        <div id="modalBody"></div>
-    </div>
-</div>
-
-<script src="script.js"></script>
-</body>
+      </div>
+    </footer>
+    <dialog aria-labelledby="title">
+      <form method="dialog"><button aria-label="Close project">×</button></form>
+      <small id="kind"></small>
+      <h3 id="title"></h3>
+      <div id="detail"></div>
+    </dialog>
+  </body>
 </html>
