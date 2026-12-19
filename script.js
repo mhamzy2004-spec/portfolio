@@ -427,3 +427,67 @@ if ("IntersectionObserver" in window)
   }).observe(canvas);
 resize();
 sync();
+
+const themeButton = $("#tone");
+function setTheme(dark) {
+  document.documentElement.classList.toggle("night", dark);
+  themeButton.setAttribute(
+    "aria-label",
+    dark ? "Activate light theme" : "Activate dark theme",
+  );
+  themeButton.innerHTML = dark
+    ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>'
+    : '<svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>';
+  document.querySelector('meta[name="theme-color"]').content = dark
+    ? "#10172b"
+    : "#faf8f1";
+}
+try {
+  setTheme(localStorage.getItem("mh-theme") === "dark");
+} catch {}
+themeButton.onclick = () => {
+  const dark = !document.documentElement.classList.contains("night");
+  setTheme(dark);
+  try {
+    localStorage.setItem("mh-theme", dark ? "dark" : "light");
+  } catch {}
+};
+all("#skills .row div").forEach((el) => {
+  const list = el.innerText.split("·");
+  el.replaceChildren();
+  for (const skill of list) {
+    const pill = document.createElement("span");
+    pill.textContent = skill.trim();
+    el.append(pill);
+  }
+});
+const sectionLinks = all("nav a");
+function highlight() {
+  const current = sectionLinks
+    .filter(
+      (link) => $(link.hash).getBoundingClientRect().top < innerHeight * 0.36,
+    )
+    .pop();
+  sectionLinks.forEach((link) =>
+    link.classList.toggle("active", link === current),
+  );
+}
+window.addEventListener("scroll", highlight, { passive: true });
+highlight();
+const art = $(".art");
+art.addEventListener("pointermove", (e) => {
+  if (reduce.matches || e.pointerType !== "mouse") return;
+  const r = art.getBoundingClientRect();
+  art.style.setProperty(
+    "--mx",
+    ((e.clientX - r.left) / r.width - 0.5) * 16 + "px",
+  );
+  art.style.setProperty(
+    "--my",
+    ((e.clientY - r.top) / r.height - 0.5) * 16 + "px",
+  );
+});
+art.onpointerleave = () => {
+  art.style.setProperty("--mx", "0px");
+  art.style.setProperty("--my", "0px");
+};
