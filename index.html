@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="night">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -13,17 +13,77 @@
     <title>Muhammad Hamza — Data Science, AI/ML & Flutter</title>
     <meta
       name="description"
-      content="Explore Muhammad Hamza’s machine learning, retail analytics and Flutter projects, internship experience and engineering portfolio."
+      content="Explore Muhammad Hamza’s data science, machine learning and Flutter projects, internship experience and engineering portfolio."
     />
-    <meta name="theme-color" content="#faf8f1" />
+    <meta name="theme-color" content="#080f1c" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070c16'/%3E%3Cpath d='M10 47V17L29 38L48 17V47' stroke='%236bcaff' stroke-width='6' fill='none'/%3E%3C/svg%3E"
     />
     <link rel="stylesheet" href="style.css?v=studio29" />
-    <script defer src="script.js?v=a56e7f1"></script>
+    <script defer src="script.js?v=73d0b39"></script>
     <link rel="stylesheet" href="studio.css?v=1" />
     <script defer src="sculptures.js?v=1"></script>
+
+    <style>
+      :root {--bg:#f6f8fc;--ink:#10203b;--a:#154dbb;--pop:#2361dd}
+      html.night {--bg:#080f1c;--ink:#f4f8ff;--a:#85bcff;--pop:#639fff;--panel:#101b2e;--wash:#162742;--line:#23344c;--sub:#b1c2da}
+      body {background:var(--bg)}
+      main {overflow:clip}
+      header {background:color-mix(in srgb,var(--bg) 85%,transparent)}
+      .logo {letter-spacing:-.08em;font-size:29px}
+      .hero {position:relative;isolation:isolate;padding:clamp(56px,5.3vw,92px) 0}
+      .hero:before {content:'';position:absolute;inset:0 -40vw;z-index:-2;background:radial-gradient(ellipse 32% 84% at 63% 45%,#387cfe29,transparent),radial-gradient(ellipse 22% 58% at 31% 5%,#2687ff10,transparent)}
+      .waves {position:absolute;pointer-events:none;z-index:-1;width:90%;right:-23%;top:50%;transform:translateY(-45%);fill:none;stroke:var(--a);opacity:.24;mask-image:linear-gradient(to right,transparent 8%,black 48%)}
+      .status {font:650 13px Manrope,Arial,sans-serif;letter-spacing:.01em;text-transform:none;color:var(--sub)}
+      .hero h1 {font-size:clamp(46px,7.55vw,104px);line-height:1.01;letter-spacing:-.074em;margin:24px 0}
+      .hero h1>span+span {font:inherit;letter-spacing:inherit;line-height:1.04;color:var(--a);padding:0}
+      .hero h1 .dot {color:var(--ink)}
+      .hero .roles {font-size:clamp(17px,1.55vw,22px);font-weight:700;letter-spacing:-.025em;margin:0}
+      .roles em {color:var(--pop);margin:0 .42em;font-size:.74em;vertical-align:middle}
+      .intro p {max-width:min(93%,51ch);font-size:clamp(16px,1.25vw,18px);line-height:1.7;margin-top:12px;text-wrap:pretty}
+      .actions {gap:14px;margin:28px 0}
+      .primary,.secondary,.talk {border-radius:12px}
+      .night .primary,.night .talk {background:#91c4ff;color:#08172e;box-shadow:none}
+      .night .primary:hover,.night .talk:hover {background:#bedcff;color:#08172e}
+      .social {font-size:13px;gap:22px;color:var(--sub)}
+      .social a {display:inline-flex;align-items:center;gap:5px}
+      .hero .art {aspect-ratio:1/1.07;width:96%}
+      .art:before {display:none}
+      .art .portrait {inset:6% 11% 6% 13%;border-radius:36px;box-shadow:0 26px 52px #020f272a,0 0 0 1px #ffffff66;background:#bad5eb}
+      .portrait img {width:136%;left:-21%;bottom:-4%;filter:saturate(.74) contrast(1.04)}
+      .art .portrait:after {content:'';position:absolute;inset:0;background:linear-gradient(140deg,#527fb526,transparent 45%),linear-gradient(transparent 72%,#06102c59)}
+      .art .track {inset:6% 11% 6% 13%;border-radius:36px;transform:rotate(6deg);border:1px solid color-mix(in srgb,var(--a) 55%,transparent);background:linear-gradient(130deg,#347aff26,#7dcaff0f)}
+      .track:after,.track:before,.art .dial {display:none}
+      .art .model.loop {width:29%;left:-1%;bottom:0}
+      .art .model.gem {width:21%;top:0;right:1%}
+      #spin {bottom:1%;right:0}
+      .block {padding:clamp(56px,6vw,88px) 0}
+      #projects {padding-top:50px}
+      .block h2,footer h2 {font-weight:760;letter-spacing:-.055em}
+      h2 i {font:inherit;letter-spacing:inherit}
+      #grid {gap:22px}
+      #grid button {border-radius:20px}
+      #grid .cover {padding:18px 18px 0;background:linear-gradient(135deg,#cbddff,#819fc9)}
+      #grid button:nth-child(3n+1) .cover {background:linear-gradient(135deg,#bbe7d7,#76ad9f)}
+      #grid button:nth-child(3n) .cover {background:linear-gradient(135deg,#dbd6ff,#a79bcf)}
+      #grid .cover img {border-radius:9px 9px 0 0;box-shadow:0 4px 16px #0b1a3933;aspect-ratio:1.66}
+      #grid .project {letter-spacing:-.035em}
+      .about figure {background:radial-gradient(ellipse,#153867,#091326 72%);border-radius:24px}
+      footer {background:linear-gradient(125deg,#08101f,#0e274c);--a:#91c4ff}
+      @media(max-width:760px){
+        .hero {padding:38px 0 42px;gap:32px}
+        .hero h1 {font-size:min(14.6vw,85px);margin:18px 0}
+        .hero .art {width:min(96%,367px)}
+        .intro p {max-width:100%}
+        .waves {width:170%;top:auto;bottom:0;transform:none;right:-32%}
+        .actions {margin:22px 0}
+        .roles em {margin:0 .19em}
+        .filters {flex-wrap:wrap;gap:2px}
+        .filters button {padding:7px 10px;font-size:13px}
+        #projects {padding-top:36px}
+      }
+    </style>
   </head>
   <body id="top">
     <a class="skip" href="#projects">Skip to projects</a>
@@ -57,6 +117,32 @@
     </header>
     <main>
       <section class="hero wrap">
+        <svg class="waves" viewBox="0 0 1100 650" aria-hidden="true">
+          <path d="M0 465 C400 670 610 -120 1100 135"/>
+          <path d="M0 470 C400 660 610 -101 1100 146"/>
+          <path d="M0 475 C400 650 610 -82 1100 157"/>
+          <path d="M0 480 C400 640 610 -63 1100 168"/>
+          <path d="M0 485 C400 630 610 -44 1100 179"/>
+          <path d="M0 490 C400 620 610 -25 1100 190"/>
+          <path d="M0 495 C400 610 610 -6 1100 201"/>
+          <path d="M0 500 C400 600 610 13 1100 212"/>
+          <path d="M0 505 C400 590 610 32 1100 223"/>
+          <path d="M0 510 C400 580 610 51 1100 234"/>
+          <path d="M0 515 C400 570 610 70 1100 245"/>
+          <path d="M0 520 C400 560 610 89 1100 256"/>
+          <path d="M0 525 C400 550 610 108 1100 267"/>
+          <path d="M0 530 C400 540 610 127 1100 278"/>
+          <path d="M0 535 C400 530 610 146 1100 289"/>
+          <path d="M0 540 C400 520 610 165 1100 300"/>
+          <path d="M0 545 C400 510 610 184 1100 311"/>
+          <path d="M0 550 C400 500 610 203 1100 322"/>
+          <path d="M0 555 C400 490 610 222 1100 333"/>
+          <path d="M0 560 C400 480 610 241 1100 344"/>
+          <path d="M0 565 C400 470 610 260 1100 355"/>
+          <path d="M0 570 C400 460 610 279 1100 366"/>
+          <path d="M0 575 C400 450 610 298 1100 377"/>
+          <path d="M0 580 C400 440 610 317 1100 388"/>
+        </svg>
         <div class="intro">
           <div class="status"><i></i> Available for remote roles</div>
           <h1>
@@ -66,11 +152,10 @@
               ></span>
           </h1>
           <div class="roles">
-            Data Science <em>✦</em> AI/ML <em>✦</em> Flutter
+            Data Science <em>⁄</em> AI/ML <em>⁄</em> Flutter
           </div>
           <p>
-            I turn messy sales records into demand forecasts and build mobile
-            apps that fit into everyday routines.
+            I’m a software engineering student with internship experience in machine learning and mobile development. I build predictive models in Python and R, develop APIs, and create Flutter apps.
           </p>
           <div class="actions">
             <a class="primary" href="#projects">View my work <b>↓</b></a
@@ -106,16 +191,10 @@
           <button type="button" id="spin" aria-label="Pause 3D models">Ⅱ</button>
         </div>
       </section>
-      <div class="ribbon">
-        <div class="wrap">
-          <span>Python</span><span>Flutter</span><span>R &amp; SQL</span
-          ><span>FastAPI</span><span>Power BI</span><span>Firebase</span>
-        </div>
-      </div>
       <section id="projects" class="wrap block">
-        <div class="label">01 &nbsp; / &nbsp; Portfolio</div>
+        <div class="label">01 &nbsp; / &nbsp; Work</div>
         <div class="heading">
-          <h2>Selected <i>work</i><span>.</span></h2>
+          <h2>Selected <i>projects</i><span>.</span></h2>
           <div class="filters" aria-label="Project filters">
             <button aria-pressed="true">All</button
             ><button aria-pressed="false">Data &amp; AI</button
@@ -123,42 +202,9 @@
             ><button aria-pressed="false">Web</button>
           </div>
         </div>
-        <article id="feature">
-          <div>
-            <small>Featured case study · Joint 3rd place</small>
-            <h3>RetailMind</h3>
-            <p>
-              How much stock should a store reorder? I built an R dashboard to
-              clean sales data, compare five forecasting models and estimate
-              replenishment needs.
-            </p>
-            <div class="facts">
-              <div><b>386k+</b> sales records</div>
-              <div><b>5</b> forecasting models</div>
-            </div>
-            <button class="primary" id="case">
-              View case study
-              <b
-                ><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true">
-                  <path d="M4 16 16 4M5 4h11v11" /></svg
-              ></b>
-            </button>
-          </div>
-          <button class="screen" aria-label="Open RetailMind dashboard preview">
-            <img
-              src="retail0.png"
-              alt="RetailMind sales forecast and store performance dashboard"
-              loading="lazy"
-            />
-          </button>
-        </article>
         <div id="grid"></div>
         <button class="secondary" id="more">Show all projects ↓</button>
-        <noscript
-          ><a href="https://github.com/mhamzy2004-spec/RetailMind"
-            >RetailMind project on GitHub</a
-          ></noscript
-        >
+        <noscript><a href="https://github.com/mhamzy2004-spec">Browse projects on GitHub</a></noscript>
       </section>
       <section class="wrap block about" id="about">
         <figure>
@@ -173,22 +219,9 @@
         </figure>
         <div>
           <div class="label">02 &nbsp; / &nbsp; About</div>
-          <h2>Behind the <i>code</i><span>.</span></h2>
-          <p>
-            I’m a Software Engineering student at COMSATS University Islamabad,
-            Abbottabad Campus, graduating in 2027. I work across data science
-            and Flutter development.
-          </p>
-          <p>
-            I like testing ideas against real constraints. For RetailMind that
-            meant comparing a neural network with last week’s sales. For my
-            voice reminder app it meant testing alarms on a physical Android
-            phone.
-          </p>
-          <strong
-            >3rd place · Mobile development competition, COMSATS
-            Abbottabad</strong
-          >
+          <h2>About <i>me</i><span>.</span></h2>
+          <p>I’m studying Software Engineering at COMSATS University Islamabad, Abbottabad Campus. My focus is on applied machine learning, natural language processing and mobile development.</p>
+          <p>At Code Celix, I prepared data for machine learning pipelines and explored speech recognition. At HayatDev, I built Flutter interfaces and worked on connecting mobile apps to backend services.</p>
         </div>
       </section>
       <section class="wrap block" id="experience">
