@@ -94,7 +94,16 @@
       .lab-note {text-align:center;color:var(--sub);font-size:12px;margin:12px 0 0}
       .hero .waves {opacity:.08}
       #about .headshot {position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1/1.06;width:90%;margin:auto;padding:0;border-radius:28px;box-shadow:0 16px 44px #02081524}
-      #about .headshot img {position:absolute;width:132%;height:auto;aspect-ratio:auto;bottom:-5%;left:-19%;border-radius:0}
+      #about .headshot img {
+        position: absolute;
+        width: 132%;
+        max-width: none;
+        height: auto;
+        aspect-ratio: auto;
+        bottom: -5%;
+        left: -19%;
+        border-radius: 0;
+      }
       .tool-layout {display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:5%;align-items:center}
       .tool-layout figure {margin:0;padding:0 0 20px;overflow:hidden;border-radius:22px;background:radial-gradient(ellipse,#193768,#081226 72%);color:#d7eaff}
       .tool-layout figcaption {display:flex;justify-content:space-between;align-items:center;padding:0 8%;font-size:13px}
