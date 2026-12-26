@@ -28,6 +28,13 @@ const items = [
     "Our team built HifzMate with ASP.NET Core Blazor and PostgreSQL. Learners choose a daily goal, listen to one of seven reciters and rate their recall to plan the next review. They can compare similar passages side by side and replay a recording with AI-assisted feedback on individual words.",
   ],
   [
+    "Data & AI",
+    "RetailMind",
+    "R · Time series · Machine learning",
+    "Forecast daily demand and estimate when a store needs to reorder stock.",
+    "I cleaned 386,984 transaction lines from UCI Online Retail and retained 376,271. I evaluated five forecasting models on a 30-day holdout. Random forest had the lowest mean absolute error. The dashboard combines recent sales, supplier lead times and available stock to estimate reorder quantities.",
+  ],
+  [
     "Mobile",
     "Voice Reminder",
     "Flutter · Hive · Firebase",
@@ -156,9 +163,9 @@ items.sort((a, b) => Number(!!galleries[b[1]]) - Number(!!galleries[a[1]]));
 const detail = $("#detail");
 let changeFrame;
 function show(item) {
-  const name = item ? item[1] : "RetailMind";
+  const name = item[1];
   $("#title").textContent = name;
-  $("#kind").textContent = item ? item[0] : "Data & AI · Case study";
+  $("#kind").textContent = item[0];
   changeFrame = null;
   detail.replaceChildren();
   const gallery = galleries[name];
@@ -201,9 +208,7 @@ function show(item) {
     detail.append(box);
   }
   const copy = document.createElement("div");
-  copy.innerHTML = item
-    ? "<p>" + item[4] + '</p><div class="tags">' + item[2] + "</div>"
-    : "<h3>Testing five models</h3><p>I cleaned 386,984 transaction lines from UCI Online Retail, retaining 376,271. On a 30-day holdout, the neural network reduced next-day RMSE by 1.6% against the same weekday a week earlier. Random forest had the lowest mean absolute error.</p><h3>From sales to stock</h3><p>The inventory tool uses 28 days of sales, delivery time and buffer days to estimate demand, then subtracts available stock.</p>";
+  copy.innerHTML = "<p>" + item[4] + '</p><div class="tags">' + item[2] + "</div>";
   detail.append(copy);
   dialog.showModal();
   dialog.scrollTop = 0;
@@ -214,7 +219,7 @@ dialog.addEventListener("keydown", (e) => {
     changeFrame(e.key === "ArrowRight" ? 1 : -1);
   }
 });
-$("#case").onclick = $(".screen").onclick = () => show(null);
+$("#feature")?.remove();
 dialog.onclick = (e) => {
   if (e.target === dialog) {
     const r = dialog.getBoundingClientRect();
@@ -236,7 +241,6 @@ function render() {
       x[0] === filter ||
       (filter === "Data & AI" && ["Adaptive Quiz Generator", "HifzMate"].includes(x[1])),
   );
-  $("#feature").hidden = !["All", "Data & AI"].includes(filter);
   $("#grid").replaceChildren();
   for (const item of list.slice(
     0,
@@ -458,11 +462,11 @@ function setTheme(dark) {
     ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>'
     : '<svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>';
   document.querySelector('meta[name="theme-color"]').content = dark
-    ? "#10172b"
-    : "#faf8f1";
+    ? "#080f1c"
+    : "#f6f8fc";
 }
 try {
-  setTheme(localStorage.getItem("mh-theme") === "dark");
+  setTheme(localStorage.getItem("mh-theme") !== "light");
 } catch {}
 themeButton.onclick = () => {
   const dark = !document.documentElement.classList.contains("night");
