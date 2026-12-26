@@ -22,6 +22,8 @@
     />
     <link rel="stylesheet" href="style.css?v=studio29" />
     <script defer src="script.js?v=a56e7f1"></script>
+    <link rel="stylesheet" href="studio.css?v=1" />
+    <script defer src="sculptures.js?v=1"></script>
   </head>
   <body id="top">
     <a class="skip" href="#projects">Skip to projects</a>
@@ -61,15 +63,10 @@
             <span>Muhammad</span>
             <span
               >Hamza<span class="dot">.</span
-              ><svg class="swash" viewBox="0 0 340 46" aria-hidden="true">
-                <path
-                  pathLength="1"
-                  d="M5 32 Q120 -3 333 15 Q115 18 62 42"
-                /></svg
-            ></span>
+              ></span>
           </h1>
           <div class="roles">
-            Data Science <em>✳</em> AI/ML <em>✳</em> Flutter
+            Data Science <em>✦</em> AI/ML <em>✦</em> Flutter
           </div>
           <p>
             I turn messy sales records into demand forecasts and build mobile
@@ -100,54 +97,18 @@
           </div>
         </div>
         <div class="art">
-          <div class="arch">
-            <img
-              src="my%20picture.jpeg"
-              alt="Muhammad Hamza"
-              fetchpriority="high"
-            />
+          <div class="dial" aria-hidden="true"></div>
+          <div class="track" aria-hidden="true"></div>
+          <div class="portrait">
+            <img src="hamza-portrait.webp" width="1351" height="1536"
+                 alt="Muhammad Hamza" fetchpriority="high" />
           </div>
-          <svg class="orbit" viewBox="0 0 500 540" aria-hidden="true">
-            <path
-              d="M34 302C-78 465 356 280 469 169 Q506 125 421 154"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-              stroke-linecap="round"
-            />
-            <circle cx="462" cy="176" r="9" fill="currentColor" />
-          </svg>
-          <svg class="spark" viewBox="0 0 120 110" aria-hidden="true">
-            <path
-              fill="currentColor"
-              d="M49 0Q50 46 94 48Q48 52 46 100Q42 53 0 48Q45 45 49 0M98 2Q100 22 119 24Q98 26 97 46Q95 26 76 24Q96 21 98 2"
-            />
-          </svg>
-          <a class="seal" href="#about" aria-label="More about me"
-            ><svg viewBox="0 0 120 120" aria-hidden="true">
-              <defs>
-                <path
-                  id="ring"
-                  d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0"
-                />
-              </defs>
-              <text>
-                <textPath href="#ring" textLength="275">
-                  ABOUT ME • ABOUT ME • ABOUT ME •
-                </textPath>
-              </text></svg
-            ><svg viewBox="0 0 50 50" aria-hidden="true">
-              <path
-                d="M8 8 41 41M11 41H41V11"
-                stroke="currentColor"
-                stroke-width="4"
-              /></svg
-          ></a>
+          <button type="button" id="spin" aria-label="Pause 3D models">Ⅱ</button>
         </div>
       </section>
       <div class="ribbon">
         <div class="wrap">
-          <span>Python</span><span>Flutter</span><span>SQL</span
+          <span>Python</span><span>Flutter</span><span>R &amp; SQL</span
           ><span>FastAPI</span><span>Power BI</span><span>Firebase</span>
         </div>
       </div>
@@ -164,7 +125,7 @@
         </div>
         <article id="feature">
           <div>
-            <small>Featured case study</small>
+            <small>Featured case study · Joint 3rd place</small>
             <h3>RetailMind</h3>
             <p>
               How much stock should a store reorder? I built an R dashboard to
