@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="style.css?v=studio29" />
     <script defer src="script.js?v=73d0b39"></script>
     <link rel="stylesheet" href="studio.css?v=1" />
-    <script defer src="sculptures.js?v=1"></script>
+
 
     <style>
       :root {--bg:#f6f8fc;--ink:#10203b;--a:#154dbb;--pop:#2361dd}
@@ -83,6 +83,24 @@
         .filters button {padding:7px 10px;font-size:13px}
         #projects {padding-top:36px}
       }
+
+      .hero .lab {width:103%;margin-left:-1%;aspect-ratio:auto;align-self:center}
+      .lab .stage {aspect-ratio:1.25;background:radial-gradient(ellipse,#4489fe18,transparent 68%)}
+      .stage canvas {width:100%;height:100%;aspect-ratio:1.25;touch-action:pan-y}
+      .lab-switch {display:flex;align-items:center;justify-content:center;gap:4px;margin:8px auto 0;font-size:clamp(12px,1vw,14px);font-weight:700}
+      .lab-switch button {padding:9px 13px;border-radius:20px;color:var(--sub);white-space:nowrap}
+      .lab-switch button[aria-pressed=true],.lab-switch button:hover {background:var(--wash);color:var(--a)}
+      .lab #spin {position:static;padding:0;width:32px;height:32px;flex:none;margin-left:5px;font-size:12px}
+      .lab-note {text-align:center;color:var(--sub);font-size:12px;margin:12px 0 0}
+      .hero .waves {opacity:.08}
+      #about .headshot {position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1/1.06;width:90%;margin:auto;padding:0;border-radius:28px;box-shadow:0 16px 44px #02081524}
+      #about .headshot img {position:absolute;width:132%;height:auto;aspect-ratio:auto;bottom:-5%;left:-19%;border-radius:0}
+      .tool-layout {display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:5%;align-items:center}
+      .tool-layout figure {margin:0;padding:0 0 20px;overflow:hidden;border-radius:22px;background:radial-gradient(ellipse,#193768,#081226 72%);color:#d7eaff}
+      .tool-layout figcaption {display:flex;justify-content:space-between;align-items:center;padding:0 8%;font-size:13px}
+      .tool-layout #motion {border:1px solid #536689;padding:4px 13px;border-radius:22px}
+      @media(max-width:950px){.lab-switch button{padding:8px}.tool-layout{grid-template-columns:1fr}.tool-layout figure{width:min(100%,350px);margin:auto}.tool-layout{gap:24px}}
+      @media(max-width:760px){.hero .lab{width:100%;max-width:480px;margin:auto}.lab-switch{gap:0;font-size:clamp(11px,3vw,13px)}.lab-switch button{padding:8px 2.2vw}.lab-note{font-size:11px}#about .headshot{max-width:360px}.hero .waves{bottom:4%}}
     </style>
   </head>
   <body id="top">
@@ -181,14 +199,15 @@
             ></a>
           </div>
         </div>
-        <div class="art">
-          <div class="dial" aria-hidden="true"></div>
-          <div class="track" aria-hidden="true"></div>
-          <div class="portrait">
-            <img src="hamza-portrait.webp" width="1351" height="1536"
-                 alt="Muhammad Hamza" fetchpriority="high" />
+        <div class="art lab">
+          <div class="stage" id="scene"></div>
+          <div class="lab-switch" role="group" aria-label="3D illustrations">
+            <button aria-pressed="true">Neural net</button>
+            <button aria-pressed="false">Clusters</button>
+            <button aria-pressed="false">Loss surface</button>
+            <button id="spin" aria-label="Pause 3D models">Ⅱ</button>
           </div>
-          <button type="button" id="spin" aria-label="Pause 3D models">Ⅱ</button>
+          <div class="lab-note" aria-live="polite">Drag to rotate · Signals travel from input to output</div>
         </div>
       </section>
       <section id="projects" class="wrap block">
@@ -207,19 +226,12 @@
         <noscript><a href="https://github.com/mhamzy2004-spec">Browse projects on GitHub</a></noscript>
       </section>
       <section class="wrap block about" id="about">
-        <figure>
-          <canvas
-            width="620"
-            height="620"
-            aria-label="A rotating trefoil knot made of blue particles. Drag to rotate."
-          ></canvas>
-          <figcaption>
-            <span>Drag to rotate</span><button id="motion">Pause</button>
-          </figcaption>
+        <figure class="headshot">
+          <img src="hamza-portrait.webp" alt="Muhammad Hamza" width="1351" height="1536" loading="lazy" />
         </figure>
         <div>
           <div class="label">02 &nbsp; / &nbsp; About</div>
-          <h2>About <i>me</i><span>.</span></h2>
+          <h2>Behind the <i>code</i><span>.</span></h2>
           <p>I’m studying Software Engineering at COMSATS University Islamabad, Abbottabad Campus. My focus is on applied machine learning, natural language processing and mobile development.</p>
           <p>At Code Celix, I prepared data for machine learning pipelines and explored speech recognition. At HayatDev, I built Flutter interfaces and worked on connecting mobile apps to backend services.</p>
         </div>
@@ -253,6 +265,8 @@
       <section class="wrap block" id="skills">
         <div class="label">04 &nbsp; / &nbsp; Skills</div>
         <h2>My <i>toolkit</i><span>.</span></h2>
+        <div class="tool-layout">
+          <div>
         <div class="row">
           <strong>Data &amp; AI</strong>
           <div>
@@ -273,6 +287,18 @@
             Flask · FastAPI · Node.js · Express · REST APIs · MySQL · PostgreSQL
             · Git
           </div>
+        </div>
+          </div>
+          <figure>
+          <canvas
+            width="620"
+            height="620"
+            aria-label="A rotating trefoil knot made of blue particles. Drag to rotate."
+          ></canvas>
+          <figcaption>
+            <span>Drag to rotate</span><button id="motion">Pause</button>
+          </figcaption>
+        </figure>
         </div>
       </section>
     </main>
@@ -308,5 +334,154 @@
       <h3 id="title"></h3>
       <div id="detail"></div>
     </dialog>
+
+    <script>
+    // Illustrative 3D scenes. Mount after the independent toolkit canvas starts.
+    document.addEventListener('DOMContentLoaded', () => {
+      const host = document.getElementById('scene');
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.setAttribute('role','img');
+      host.append(canvas);
+      const tabs = [...document.querySelectorAll('.lab-switch [aria-pressed]')];
+      const pause = document.getElementById('spin');
+      const motionPref = matchMedia('(prefers-reduced-motion: reduce)');
+      const descriptions = ['Signals travel from input to output','Nearby points form three groups','A path descends toward lower error'];
+      const {sin,cos,PI} = Math;
+      let mode=0, t=0, yaw=0, pitch=0, drag=null, active=true;
+      let playing=!motionPref.matches, previous=0, frame, dark;
+      function project(x,y,z) {
+        const a=yaw+(mode===0 ? -.38+.13*sin(t*.55) : t*.17+.4);
+        const b=pitch+(mode===2 ? .52 : .23+.06*sin(t*.43));
+        const X=x*cos(a)+z*sin(a), Z=z*cos(a)-x*sin(a);
+        const depth=y*sin(b)+Z*cos(b), k=1200/(1200-depth);
+        return [320+X*k,256+(y*cos(b)-Z*sin(b))*k,depth,k];
+      }
+      function line(p,q,color,width=1) {
+        ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);
+        ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+      }
+      function orb(p,r,hue,lit=0) {
+        const [x,y,,k]=p;
+        r*=k;
+        if(r>5){
+          const halo=ctx.createRadialGradient(x,y,0,x,y,3*r);
+          halo.addColorStop(0,'hsla('+hue+',100%,65%,'+(.39+lit*.47)+')');
+          halo.addColorStop(1,'hsla('+hue+',100%,55%,0)');
+          ctx.fillStyle=halo;ctx.fillRect(x-3*r,y-3*r,6*r,6*r);
+        }
+        const fill=ctx.createRadialGradient(x-.36*r,y-.42*r,0,x,y,1.08*r);
+        fill.addColorStop(0,'white');fill.addColorStop(.28,'hsl('+hue+',100%,'+(73+lit*17)+'%)');
+        fill.addColorStop(.78,'hsl('+(hue+12)+',85%,'+(dark?49:39)+'%)');
+        fill.addColorStop(1,'hsl('+hue+',92%,76%)');
+        ctx.fillStyle=fill;ctx.beginPath();ctx.arc(x,y,r,0,PI*2);ctx.fill();
+      }
+      function network(){
+        const nodes=[],sparks=[];
+        const layers=[4,6,7,5,3].map((size,i)=>{
+          const x=(i-2)*112;
+          const points=[];
+          for(let j=0;j<size;j++){
+            const p=project(x,(j-(size-1)/2)*57,35*sin(j*1.55+i));
+            points.push(p);
+            nodes.push([p,10.5,[187,199,218,239,263][i],.5+.5*cos(t*3-i*1.6)]);
+          }
+          return points;
+        });
+        for(let i=0;i<4;i++){
+          const u=(t*.62+4-i+.4)%4;
+          layers[i].forEach((p,j)=>layers[i+1].forEach((q,l)=>{
+            const strong=(j+l*2+i)%4===0;
+            line(p,q,dark?(strong?'#92ddffa8':'#6eaaff4f'):(strong?'#245cc1aa':'#225cc74a'),strong?1.8:1);
+            if(strong && u<1){
+              const v=u*u*(3-2*u);
+              const point=p.map((n,k)=>n+(q[k]-n)*v);
+              line(p,point,dark?'#bcfaff':'#006fb5',2);
+              sparks.push([point,4,183,1]);
+            }
+          }));
+        }
+        [...nodes,...sparks].sort((a,b)=>a[0][2]-b[0][2]).forEach(n=>orb(...n));
+      }
+      function clusters(){
+        const points=[];
+        for(let i=0;i<3;i++){
+          const a=i*2*PI/3,hue=[190,224,263][i];
+          const x=145*cos(a),z=145*sin(a),y=[-68,72,-35][i];
+          const center=project(x,y,z);
+          points.push([center,13,hue,1]);
+          for(let j=1;j<=95;j++){
+            const h=2*j/96-1,r=94*Math.sqrt(1-h*h)*(.52+.48*sin(j*18)**2);
+            const p=project(x+r*cos(j*2.4),y+87*h,z+r*sin(j*2.4));
+            if(j%6===0)line(center,p,'hsla('+hue+',92%,60%,.46)');
+            points.push([p,3+j%3,hue]);
+          }
+        }
+        points.sort((a,b)=>a[0][2]-b[0][2]).forEach(n=>orb(...n));
+      }
+      function surface(){
+        const at=(x,z)=>project(185*x,88-104*(x*x+z*z)+19*sin(5*x)*sin(5*z),185*z);
+        const tiles=[];
+        for(let i=-14;i<14;i++)for(let j=-14;j<14;j++){
+          const x=i/14,z=j/14,s=1/14;
+          const corners=[at(x,z),at(x+s,z),at(x+s,z+s),at(x,z+s)];
+          tiles.push([corners,x*x+z*z,corners.reduce((v,p)=>v+p[2],0)]);
+        }
+        tiles.sort((a,b)=>a[2]-b[2]).forEach(([pts,r])=>{
+          ctx.beginPath();pts.forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();
+          ctx.fillStyle='hsl('+(248-32*r)+',72%,'+(26+18*r)+'%)';ctx.fill();
+          ctx.strokeStyle='#a3e6ff99';ctx.lineWidth=.9;ctx.stroke();
+        });
+        const path=u=>at(.91*(1-u),.86*(1-u));
+        const end=(t*.23+.45)%1;
+        for(let i=1;i<=60;i++)line(path((i-1)/60),path(i/60),i/60<=end?'#fff4bd':'#ffeea285',3);
+        orb(path(end),10,42,1);
+      }
+      function draw(){
+        dark=document.documentElement.classList.contains('night');
+        ctx.clearRect(0,0,640,512);
+        [network,clusters,surface][mode]();
+      }
+      function resize(){
+        canvas.width=Math.min(1440,Math.max(640,Math.round(host.clientWidth*devicePixelRatio)));
+        canvas.height=Math.round(canvas.width*.8);
+        ctx.setTransform(canvas.width/640,0,0,canvas.height/512,0,0);
+        draw();
+      }
+      function tick(now){
+        if(now-previous>33){t+=Math.min(now-previous,60)/1000;previous=now;draw()}
+        frame=requestAnimationFrame(tick);
+      }
+      function sync(){
+        cancelAnimationFrame(frame);
+        pause.textContent=playing?'Ⅱ':'▶';
+        pause.setAttribute('aria-label',playing?'Pause 3D models':'Play 3D models');
+        if(playing && active && !drag && !document.hidden) frame=requestAnimationFrame(tick);
+      }
+      function select(i){
+        mode=i;yaw=pitch=t=0;
+        tabs.forEach((button,j)=>button.setAttribute('aria-pressed',i===j));
+        document.querySelector('.lab-note').textContent='Drag to rotate · '+descriptions[i];
+        canvas.setAttribute('aria-label',tabs[i].textContent+'. '+descriptions[i]);
+        draw();
+      }
+      tabs.forEach((button,i)=>button.onclick=()=>select(i));
+      pause.onclick=()=>{playing=!playing;sync()};
+      canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);sync()};
+      canvas.onpointermove=e=>{
+        if(!drag)return;
+        yaw+=(e.clientX-drag[0])*.009;
+        pitch=Math.max(-1,Math.min(1,pitch+(e.clientY-drag[1])*.008));
+        drag=[e.clientX,e.clientY];draw();
+      };
+      canvas.onlostpointercapture=()=>{drag=null;sync()};
+      document.addEventListener('visibilitychange',sync);
+      motionPref.addEventListener('change',()=>{playing=!motionPref.matches;sync()});
+      window.addEventListener('resize',resize);
+      new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+      if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{active=e.isIntersecting;sync()}).observe(host);
+      resize();select(0);sync();
+    });
+    </script>
   </body>
 </html>
