@@ -21,6 +21,13 @@ document.addEventListener("keydown", (e) => {
 });
 const items = [
   [
+    "Web",
+    "HifzMate",
+    "C# · Blazor · PostgreSQL",
+    "Plan daily Quran memorization, review past ayahs and practice Tajweed.",
+    "Our team built HifzMate with ASP.NET Core Blazor and PostgreSQL. Learners choose a daily goal, listen to one of seven reciters and rate their recall to plan the next review. They can compare similar passages side by side and replay a recording with AI-assisted feedback on individual words.",
+  ],
+  [
     "Mobile",
     "Voice Reminder",
     "Flutter · Hive · Firebase",
@@ -105,7 +112,19 @@ items.push([
   "A local chat tester for a retail Instagram bot.",
   "The test interface sends questions to a Flask route and displays rule-based responses about pricing, sizes and delivery. This demonstration runs locally without messaging Instagram users.",
 ]);
+const hifzScreens = "https://raw.githubusercontent.com/mhamzy2004-spec/HifzMate-Showcase/main/";
 const galleries = {
+  HifzMate: [
+    "HifzMate-Showcase",
+    [hifzScreens + "welcome", "Start a reading session, plan or quiz"],
+    [hifzScreens + "dashboard", "Daily plan · Goals, reminders and progress"],
+    [hifzScreens + "reader", "Quran reader · Translation and reciter controls"],
+    [hifzScreens + "compare", "Compare similar ayahs word by word"],
+    [hifzScreens + "tread", "Tajweed · Color-coded rules"],
+    [hifzScreens + "tvoice", "Practice · Replay and word-level feedback"],
+    [hifzScreens + "mobile", "Mobile reader · Listen alongside the text"],
+    [hifzScreens + "revision", "Mobile revision · Rate recall for each passage"],
+  ],
   RetailMind: [
     "RetailMind",
     ["retail0", "Sales overview and demand forecast"],
@@ -215,7 +234,7 @@ function render() {
     (x) =>
       filter === "All" ||
       x[0] === filter ||
-      (filter === "Data & AI" && x[1] === "Adaptive Quiz Generator"),
+      (filter === "Data & AI" && ["Adaptive Quiz Generator", "HifzMate"].includes(x[1])),
   );
   $("#feature").hidden = !["All", "Data & AI"].includes(filter);
   $("#grid").replaceChildren();
